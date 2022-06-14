@@ -137,9 +137,13 @@ static void set_available_cpu_extensions(void) {
 	}
 }
 #endif
-#elif defined(OQS_DIST_ARM32v7_BUILD)
+#elif defined(OQS_DIST_ARM32_V7_BUILD)
+#if !defined(__APPLE__)
 #include <sys/auxv.h>
 #include <asm/hwcap.h>
+#else
+typedef int auxv_t;
+#endif
 static void set_available_cpu_extensions(void) {
 	/* mark that this function has been called */
 	cpu_ext_data[OQS_CPU_EXT_INIT] = 1;
@@ -239,7 +243,7 @@ void *OQS_MEM_aligned_alloc(size_t alignment, size_t size) {
 	return _aligned_malloc(size, alignment);
 #elif defined(_ISOC11_SOURCE) // glibc
 	return aligned_alloc(alignment, size);
-#elif (defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 200112L) || defined(__APPLE__)
+#elif (defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 200112L) || defined(__APPLE__) || defined(__ANDROID__)
 	void *ptr = NULL;
 	const int err = posix_memalign(&ptr, alignment, size);
 	if (err) {

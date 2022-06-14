@@ -84,7 +84,7 @@ void OQS_randombytes_system(uint8_t *random_array, size_t bytes_to_read) {
 	int status =
 	    SecRandomCopyBytes(kSecRandomDefault, bytes_to_read, random_array);
 
-	if (status == errSecSuccess) {
+	if (status != errSecSuccess) {
 		perror("OQS_randombytes");
 		exit(EXIT_FAILURE);
 	}
