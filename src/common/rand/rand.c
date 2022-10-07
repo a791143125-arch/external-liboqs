@@ -2,6 +2,11 @@
 
 #include <stdio.h>
 #if defined(_WIN32)
+
+#if !defined(_WIN32_WINNT)
+#define _WIN32_WINNT 0x0400
+#endif
+
 #include <windows.h>
 #if defined(OQS_HAVE_BCRYPT)
 #include <bcrypt.h>
@@ -80,7 +85,6 @@ void OQS_randombytes_system(uint8_t *random_array, size_t bytes_to_read) {
 	CryptReleaseContext(hCryptProv, 0);
 #endif
 }
-
 #elif defined(__APPLE__)
 void OQS_randombytes_system(uint8_t *random_array, size_t bytes_to_read) {
 	arc4random_buf(random_array, bytes_to_read);
