@@ -2,8 +2,22 @@
 
 #include <stdio.h>
 #if defined(_WIN32)
+
+#if !defined(_WIN32_WINNT)
+#define _WIN32_WINNT 0x0400
+#endif
+
 #include <windows.h>
+
+#if defined(WINAPI_FAMILY_PARTITION) && !(defined(WINAPI_PARTITION_DESKTOP) && WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)) && defined (WINAPI_PARTITION_PC_APP) && WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)
+//UWP
+#include <bcrypt.h>
+#include <ntstatus.h>
+#include <Intsafe.h>
+#else
 #include <wincrypt.h>
+#endif
+
 #define strcasecmp _stricmp
 #else
 #include <unistd.h>
@@ -55,6 +69,20 @@ OQS_API void OQS_randombytes(uint8_t *random_array, size_t bytes_to_read) {
 
 // Select the implementation for OQS_randombytes_system
 #if defined(_WIN32)
+#if defined(WINAPI_FAMILY_PARTITION) && !(defined(WINAPI_PARTITION_DESKTOP) && WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)) && defined (WINAPI_PARTITION_PC_APP) && WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)
+//UWP
+
+void OQS_randombytes_system(uint8_t *random_array, size_t bytes_to_read) {
+	ULONG len_as_ulong = 0;
+
+	if ( FAILED( SizeTToULong( bytes_to_read, &len_as_ulong ) ) )
+		return;
+	if ( !BCRYPT_SUCCESS( BCryptGenRandom( NULL, random_array, len_as_ulong, BCRYPT_USE_SYSTEM_PREFERRED_RNG ) ) )
+		return;
+}
+
+#else
+
 void OQS_randombytes_system(uint8_t *random_array, size_t bytes_to_read) {
 	HCRYPTPROV hCryptProv;
 	if (!CryptAcquireContext(&hCryptProv, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT) ||
@@ -63,6 +91,7 @@ void OQS_randombytes_system(uint8_t *random_array, size_t bytes_to_read) {
 	}
 	CryptReleaseContext(hCryptProv, 0);
 }
+#endif
 #elif defined(__APPLE__)
 void OQS_randombytes_system(uint8_t *random_array, size_t bytes_to_read) {
 	arc4random_buf(random_array, bytes_to_read);
