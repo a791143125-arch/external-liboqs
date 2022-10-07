@@ -436,11 +436,3 @@ OQS_API void *OQS_MEM_calloc(size_t num_elements, size_t element_size) {
 	return calloc(num_elements, element_size); // IGNORE memory-check
 #endif
 }
-
-OQS_API char *OQS_MEM_strdup(const char *str) {
-#if defined(OQS_USE_OPENSSL)
-	return OSSL_FUNC(CRYPTO_strdup)(str, OPENSSL_FILE, OPENSSL_LINE);
-#else
-	return strdup(str); // IGNORE memory-check
-#endif
-}

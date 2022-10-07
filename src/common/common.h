@@ -204,13 +204,6 @@ OQS_API void *OQS_MEM_malloc(size_t size);
 OQS_API void *OQS_MEM_calloc(size_t num_elements, size_t element_size);
 
 /**
- * Duplicates a string.
- * @param str The string to be duplicated.
- * @return A pointer to the newly allocated string.
- */
-OQS_API char *OQS_MEM_strdup(const char *str);
-
-/**
  * Constant time comparison of byte sequences `a` and `b` of length `len`.
  * Returns 0 if the byte sequences are equal or if `len`=0.
  * Returns 1 otherwise.
