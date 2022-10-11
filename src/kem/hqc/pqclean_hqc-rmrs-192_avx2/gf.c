@@ -104,9 +104,10 @@ __m256i PQCLEAN_HQCRMRS192_AVX2_gf_mul_vect(__m256i a, __m256i b) {
 
     __m256i aux = CONST256_MR0;
 
+    __m128i shiftleft1 = _mm_set1_epi64x((long long) 0x0000000000000001);
     for (int32_t i = 0; i < 7; i++) {
         ret ^= red[i] & _mm256_cmpeq_epi16((ret & aux), aux);
-        aux = aux << 1;
+        aux = _mm256_sll_epi64(aux,shiftleft1);
     }
 
     ret &= CONST256_LASTMASK;
