@@ -185,6 +185,13 @@ endif()
 execute_process(COMMAND ${CMAKE_COMMAND} -E make_directory ${PROJECT_BINARY_DIR}/include/oqs)
 execute_process(COMMAND ${CMAKE_COMMAND} -E copy ${PUBLIC_HEADERS} ${PROJECT_BINARY_DIR}/include/oqs)
 execute_process(COMMAND ${CMAKE_COMMAND} -E copy ${INTERNAL_HEADERS} ${PROJECT_BINARY_DIR}/include/oqs)
+# Kyber 512 build but produce false result when using clang3.8 when using avx2 optimized version
+# No time to investigate, fall back on the pure C version
+if ((CMAKE_C_COMPILER_ID MATCHES "Clang") AND (CMAKE_C_COMPILER_VERSION VERSION_LESS 4.0))
+	set (OQS_ENABLE_KEM_kyber_512_avx2 FALSE)
+	set (OQS_ENABLE_KEM_kyber_768_avx2 FALSE)
+	set (OQS_ENABLE_KEM_kyber_1024_avx2 FALSE)
+endif()
 configure_file(src/oqsconfig.h.cmake ${PROJECT_BINARY_DIR}/include/oqs/oqsconfig.h)
 set(PUBLIC_HEADERS ${PUBLIC_HEADERS} ${PROJECT_BINARY_DIR}/include/oqs/oqsconfig.h)
 
