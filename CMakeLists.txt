@@ -178,7 +178,7 @@ if(OQS_ENABLE_SIG_SPHINCS)
 endif()
 ##### OQS_COPY_FROM_UPSTREAM_FRAGMENT_INCLUDE_HEADERS_END
 execute_process(COMMAND ${CMAKE_COMMAND} -E make_directory ${PROJECT_BINARY_DIR}/include/oqs)
-execute_process(COMMAND ${CMAKE_COMMAND} -E copy ${PUBLIC_HEADERS} ${PROJECT_BINARY_DIR}/include/oqs)
+execute_process(COMMAND ${CMAKE_COMMAND} -E copy_if_different ${PUBLIC_HEADERS} ${PROJECT_BINARY_DIR}/include/oqs)
 # Kyber 512 build but produce false result when using clang3.8 when using avx2 optimized version
 # No time to investigate, fall back on the pure C version
 if ((CMAKE_C_COMPILER_ID MATCHES "Clang") AND (CMAKE_C_COMPILER_VERSION VERSION_LESS 4.0))
