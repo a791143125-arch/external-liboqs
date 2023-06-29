@@ -30,6 +30,7 @@ endif()
 # We currently do not have a SHA3 AVX2 implementation that works on Windows
 if(BUILD_AVX2 AND CMAKE_SYSTEM_NAME MATCHES "Linux|Darwin")
   add_library(xkcp_low_keccakp_1600_avx2 OBJECT KeccakP-1600/avx2/KeccakP-1600-AVX2.S)
+  set_target_properties(xkcp_low_keccakp_1600_avx2 PROPERTIES LINKER_LANGUAGE ASM)
 
   add_library(xkcp_low_keccakp_1600times4_avx2 OBJECT KeccakP-1600times4/avx2/KeccakP-1600-times4-SIMD256.c)
   target_include_directories(xkcp_low_keccakp_1600times4_avx2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/KeccakP-1600/avx2)
